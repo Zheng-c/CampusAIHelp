@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.nangfang</groupId>
+        <artifactId>CampusAIHelp</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    <groupId>com.nangfang</groupId>
+    <artifactId>start-module</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>start-module</name>
+    <description>start-module</description>
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+    <repositories>
+        <repository>
+            <id>spring-milestones</id>
+            <name>Spring Milestones</name>
+            <url>https://repo.spring.io/milestone</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Spring AI OpenAI 兼容API（非常重要！兼容DeepSeek、OpenAI、硅基流动、OneAPI全部兼容OpenAI协议的服务） -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-openai</artifactId>
+        </dependency>
+
+        <!-- spring ai core核心包 -->
+        <!-- 【升级 2026-11-26】spring-ai-core 从 1.0 GA 起不再由 BOM 管理（已拆分到
+             spring-ai-model / spring-ai-client-chat 等模块，由 spring-ai-openai 传递引入）。
+             保留原依赖配置注释，回滚到 M6 时恢复即可：
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-core</artifactId>
+        </dependency>
+        -->
+
+        <!-- 【新增 2026-11-26】Spring AI 1.1 官方 MCP 客户端 starter（JDK HttpClient 实现）。
+             支持 stdio / SSE / Streamable-HTTP 三种传输；接入 Python MCP 服务时在配置里加：
+             spring.ai.mcp.client.streamable-http.connections.<名字>.url: http://127.0.0.1:8765
+             （endpoint 默认 /mcp，正好对应 FastMCP 的端点） -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-client</artifactId>
+        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.ai</groupId>-->
+<!--            <artifactId>spring-ai-openai-spring-boot-starter</artifactId>-->
+<!--            <version>1.0.0-M6</version> 、-->
+<!--        </dependency>-->
+        <dependency>
+            <groupId>com.nangfang</groupId>
+            <artifactId>common-module</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>com.nangfang</groupId>
+            <artifactId>user-module</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>com.nangfang</groupId>
+            <artifactId>admin-module</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

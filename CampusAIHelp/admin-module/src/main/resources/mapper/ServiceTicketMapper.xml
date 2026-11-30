@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<!-- 【新增】客服工作台工单查询（手写 LIMIT/OFFSET，绕开缺失的分页拦截器） -->
+<mapper namespace="com.nangfang.adminmodule.mapper.ServiceTicketMapper">
+
+    <select id="selectServiceTicketPage" resultType="com.nangfang.adminmodule.vo.ServiceTicketVO">
+        SELECT
+            t.id,
+            t.user_id          AS userId,
+            u.username,
+            u.nickname,
+            t.title,
+            t.question_content AS questionContent,
+            t.status,
+            t.admin_reply      AS adminReply,
+            t.handle_admin_id  AS handleAdminId,
+            t.create_time      AS createTime,
+            t.reply_time       AS replyTime
+        FROM user_service_ticket t
+        LEFT JOIN sys_user u ON t.user_id = u.id
+        WHERE t.status &lt;&gt; -1
+        <if test="status != null">
+            AND t.status = #{status}
+        </if>
+        ORDER BY t.create_time DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countServiceTicket" resultType="long">
+        SELECT count(*)
+        FROM user_service_ticket t
+        WHERE t.status &lt;&gt; -1
+        <if test="status != null">
+            AND t.status = #{status}
+        </if>
+    </select>
+
+</mapper>

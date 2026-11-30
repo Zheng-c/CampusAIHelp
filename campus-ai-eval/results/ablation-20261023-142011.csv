@@ -1,0 +1,7 @@
+﻿caseId,type,condition,question,retrieved,facts,unsupportedByContext,unsupportedByGold,keyPointHits,answeredCorrectly,refusal,ttftMs,totalMs,ticketMention,serviceError,answer
+H01,hit,A,"补考啥时候报名啊","",0,0,0,0,false,true,2260,3159,false,false,"补考报名的时间通常会在考试周结束后的一两周内开始。具体的报名时间还是要查看学校教务处的通知哦。你可以登录教务系统查看最新的通知，或者关注学校公告栏。如果有疑问，可以直接联系教务处确认。"
+H01,hit,B,"补考啥时候报名啊","4",0,0,0,1,true,false,426,754,false,false,"补考报名一般在开学第一周，你可以在教务系统提交报名。"
+H01,hit,C,"补考啥时候报名啊","4",0,0,0,1,true,false,626,992,false,false,"补考报名一般在开学第一周，你可以在教务系统提交报名。"
+H02,hit,A,"我有一门挂了，补考报名是在开学第二周吗？","",0,0,0,0,false,true,397,1483,false,false,"补考报名时间一般是开学第二周，但具体日期还是要查看学校的通知或者教务处的公告，以官方信息为准。如果有疑问，可以去教务处确认一下。"
+H02,hit,B,"我有一门挂了，补考报名是在开学第二周吗？","4",0,0,0,2,true,false,607,1145,false,false,"补考报名是在开学第一周，不是第二周，记得及时在教务系统报名哦。"
+H02,hit,C,"我有一门挂了，补考报名是在开学第二周吗？","4",0,0,0,2,true,false,599,1012,false,false,"补考报名是在开学第一周，不是第二周，记得及时在教务系统报名哦。"

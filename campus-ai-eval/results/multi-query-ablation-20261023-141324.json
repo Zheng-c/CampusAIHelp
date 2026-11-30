@@ -1,0 +1,78 @@
+{
+  "n" : 10,
+  "recallAt1Raw" : 0.2,
+  "recallAt1Concat" : 0.8,
+  "recallAt3Raw" : 0.3,
+  "recallAt3Concat" : 0.9,
+  "rows" : [ {
+    "id" : "M01",
+    "question" : "那需要准备什么材料？",
+    "concatenated" : true,
+    "concatQuery" : "怎么办理休学手续？ 那需要准备什么材料？",
+    "rawFirstRank" : 0,
+    "concatFirstRank" : 1
+  }, {
+    "id" : "M02",
+    "question" : "没按时交会怎么样？",
+    "concatenated" : true,
+    "concatQuery" : "学费最晚什么时候交？ 没按时交会怎么样？",
+    "rawFirstRank" : 0,
+    "concatFirstRank" : 1
+  }, {
+    "id" : "M03",
+    "question" : "补办要花钱吗，多久能拿到？",
+    "concatenated" : false,
+    "concatQuery" : "补办要花钱吗，多久能拿到？",
+    "rawFirstRank" : 1,
+    "concatFirstRank" : 1
+  }, {
+    "id" : "M04",
+    "question" : "共同借款人必须是父母吗？",
+    "concatenated" : true,
+    "concatQuery" : "生源地助学贷款怎么申请？ 共同借款人必须是父母吗？",
+    "rawFirstRank" : 0,
+    "concatFirstRank" : 1
+  }, {
+    "id" : "M05",
+    "question" : "周五晚上呢？",
+    "concatenated" : true,
+    "concatQuery" : "宿舍晚上几点断电断网？ 周五晚上呢？",
+    "rawFirstRank" : 0,
+    "concatFirstRank" : 1
+  }, {
+    "id" : "M06",
+    "question" : "改完之后为什么还是连不上？",
+    "concatenated" : false,
+    "concatQuery" : "改完之后为什么还是连不上？",
+    "rawFirstRank" : 0,
+    "concatFirstRank" : 0
+  }, {
+    "id" : "M07",
+    "question" : "我挂了一科还有机会吗？",
+    "concatenated" : true,
+    "concatQuery" : "奖学金申请需要什么条件？ 我挂了一科还有机会吗？",
+    "rawFirstRank" : 0,
+    "concatFirstRank" : 1
+  }, {
+    "id" : "M08",
+    "question" : "在哪个系统里操作？",
+    "concatenated" : true,
+    "concatQuery" : "选修课学分不够怎么办？ 在哪个系统里操作？",
+    "rawFirstRank" : 0,
+    "concatFirstRank" : 1
+  }, {
+    "id" : "M09",
+    "question" : "学分要求在哪看？",
+    "concatenated" : true,
+    "concatQuery" : "怎么看我的专业培养方案？ 学分要求在哪看？",
+    "rawFirstRank" : 2,
+    "concatFirstRank" : 1
+  }, {
+    "id" : "M10",
+    "question" : "那食堂能用现金吗？",
+    "concatenated" : true,
+    "concatQuery" : "学费最晚什么时候交？ 那食堂能用现金吗？",
+    "rawFirstRank" : 1,
+    "concatFirstRank" : 2
+  } ]
+}

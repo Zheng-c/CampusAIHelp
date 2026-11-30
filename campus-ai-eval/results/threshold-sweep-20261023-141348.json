@@ -1,0 +1,54 @@
+{
+  "runAt" : "20261023-141348",
+  "note" : "打分公式复刻 RagRetrieveService:54-98；阈值只作用在过滤这一步，排名与线上一致",
+  "sweep" : [ {
+    "threshold" : 0.4,
+    "recallAt1" : 0.8966,
+    "recallAt3" : 0.931,
+    "missRate" : 0.069,
+    "unanswerableFalseRetrieval" : 0.4545,
+    "answerableInjectionRate" : 0.9483
+  }, {
+    "threshold" : 0.45,
+    "recallAt1" : 0.8793,
+    "recallAt3" : 0.8966,
+    "missRate" : 0.1034,
+    "unanswerableFalseRetrieval" : 0.3182,
+    "answerableInjectionRate" : 0.8966
+  }, {
+    "threshold" : 0.5,
+    "recallAt1" : 0.8103,
+    "recallAt3" : 0.8276,
+    "missRate" : 0.1724,
+    "unanswerableFalseRetrieval" : 0.2727,
+    "answerableInjectionRate" : 0.8276
+  }, {
+    "threshold" : 0.55,
+    "recallAt1" : 0.6552,
+    "recallAt3" : 0.6724,
+    "missRate" : 0.3276,
+    "unanswerableFalseRetrieval" : 0.1818,
+    "answerableInjectionRate" : 0.6724
+  }, {
+    "threshold" : 0.6,
+    "recallAt1" : 0.5517,
+    "recallAt3" : 0.569,
+    "missRate" : 0.431,
+    "unanswerableFalseRetrieval" : 0.0,
+    "answerableInjectionRate" : 0.569
+  }, {
+    "threshold" : 0.65,
+    "recallAt1" : 0.3621,
+    "recallAt3" : 0.3621,
+    "missRate" : 0.6379,
+    "unanswerableFalseRetrieval" : 0.0,
+    "answerableInjectionRate" : 0.3793
+  }, {
+    "threshold" : 0.7,
+    "recallAt1" : 0.2241,
+    "recallAt3" : 0.2241,
+    "missRate" : 0.7759,
+    "unanswerableFalseRetrieval" : 0.0,
+    "answerableInjectionRate" : 0.2241
+  } ]
+}

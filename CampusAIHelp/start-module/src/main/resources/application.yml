@@ -1,0 +1,86 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: "user-module"
+  profiles:
+    active: dev
+  # 【新增·为流式(SSE)对话接口添加】Spring MVC 异步请求超时时间（毫秒）。
+  # 返回 Flux 的 SSE 接口走的是 Servlet 异步派发，不显式配置时超时取容器默认值（Tomcat 为 30 秒），
+  # 而大模型生成一段完整回答常常超过 30 秒，会被提前掐断并抛 AsyncRequestTimeoutException。
+  # 这里放宽到 5 分钟。只作用于异步/流式请求，原有同步接口行为不变。
+  mvc:
+    async:
+      request-timeout: 300000
+#  允许Bean之间循环调用，属于设计缺陷，能不开尽量不开
+#  main:
+#    allow-circular-references: true
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/campusaihelp
+    username: ${zzs.datasource.username}
+    password: ${zzs.datasource.password}
+    hikari:
+        maximum-pool-size: 10 #连接池最大连接数量，最多同时10个数据库连接
+        minimum-idle: 5 #空闲常驻连接，项目启动预先建好5个连接备用
+  data:
+    redis:
+      host: ${zzs.redis.host}
+      port: ${zzs.redis.port}
+      password: ${zzs.redis.password}
+      database: ${zzs.redis.database}
+  ai:
+    openai:
+      api-key: ${zzs.ai.api-key}
+      base-url: https://api.siliconflow.cn
+      chat:
+        options:
+          model: Qwen/Qwen2.5-32B-Instruct
+          temperature: 0.3
+      embedding:
+        options:
+          model: BAAI/bge-large-zh-v1.5
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:3b
+
+
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  # mapper xml文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体类别名包，之后xml里可以直接写类名不用写全类名
+  type-aliases-package: com.nangfang.usermodule.entity
+  configuration:
+    # 开启sql日志打印，开发调试看SQL语句
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启驼峰命名转换：数据库 sys_user → 实体类 sysUser
+    map-underscore-to-camel-case: true
+    # 关闭缓存（毕设简单项目可以关掉，减少问题）
+    cache-enabled: false
+  global-config:
+    db-config:
+      # 主键策略：ASSIGN_ID 雪花算法，Long类型主键（推荐你的项目）
+      id-type: assign_id
+
+
+# JWT自定义配置
+jwt:
+  # 密钥，至少32位，自己随机生成一串，不要用简单字符串
+  secret: ${zzs.jwt.secret}
+  # 过期时间，单位毫秒；86400000 = 24小时
+  expire: 86400000
+
+
+system:
+  user:
+    reset-default-pwd: "$2a$10$/yIG1fG4oq2Abgw5qV0WCeM8n8meGjrSi1LA7gGs7VSLxWRg8x0HW"
+
+
+
+
+

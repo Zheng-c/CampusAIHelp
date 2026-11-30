@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<!--
+  【新增】知识入库申请视图。
+
+  没有新表：申请本体 = sys_knowledge_base 里一条 status=2（待审核）的行，
+  审批痕迹 = sys_knowledge_log 里同一 knowledge_id 的 APPLY / APPLY_ACCEPT / APPLY_REJECT 日志。
+
+  【2026-11-08 防臃肿方案A 调整】取「最新的一条 APPLY」作为申请记录（被驳回后重新提交是
+  复用原行 + 再写一条 APPLY，所以要以最新一次为准，否则旧驳回理由会盖住新的待审核状态），
+  取「最新 APPLY 之后的最后一条 ACCEPT/REJECT」作为处理记录（可空），
+  由此派生出 apply_state：0 待审核 / 1 已入库 / 2 已驳回。
+
+  来源工单号从 APPLY 日志的文字里抠出来（格式由 KnowledgeApplyService 写入，固定为
+  「工单#<id> 申请入库」，重新提交时内容带「（重新提交）」后缀不影响正则解析），
+  这样客服端能直接显示这条知识来自哪个工单。
+-->
+<mapper namespace="com.nangfang.adminmodule.mapper.KnowledgeApplyMapper">
+
+    <sql id="applySelectBody">
+        FROM sys_knowledge_base k
+        JOIN LATERAL (
+            SELECT l.operator_id, l.operate_time, l.operate_content, l.id
+            FROM sys_knowledge_log l
+            WHERE l.knowledge_id = k.id AND l.operate_type = 'APPLY'
+            ORDER BY l.id DESC
+            LIMIT 1
+        ) la ON TRUE
+        LEFT JOIN LATERAL (
+            SELECT l.id, l.operator_id, l.operate_time, l.operate_content, l.operate_type
+            FROM sys_knowledge_log l
+            WHERE l.knowledge_id = k.id
+              AND l.operate_type IN ('APPLY_ACCEPT', 'APPLY_REJECT')
+              AND l.id > la.id
+            ORDER BY l.id DESC
+            LIMIT 1
+        ) lr ON TRUE
+        LEFT JOIN sys_user ua ON ua.id = la.operator_id
+        LEFT JOIN sys_user hu ON hu.id = lr.operator_id
+        LEFT JOIN sys_knowledge_category c ON c.id = k.category_id
+        LEFT JOIN user_service_ticket t
+               ON t.id = NULLIF(substring(la.operate_content FROM '工单#(\d+)'), '')::bigint
+        <where>
+            <!-- 待审核=主表状态仍为2且没有处理日志；已入库/已驳回以最后一条处理日志为准 -->
+            <if test="state != null">
+                <choose>
+                    <when test="state == 0">
+                        AND lr.id IS NULL AND k.status = 2
+                    </when>
+                    <when test="state == 1">
+                        AND lr.operate_type = 'APPLY_ACCEPT'
+                    </when>
+                    <when test="state == 2">
+                        AND lr.operate_type = 'APPLY_REJECT'
+                    </when>
+                </choose>
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND k.question LIKE '%' || #{keyword} || '%'
+            </if>
+            <if test="applyUserId != null">
+                AND la.operator_id = #{applyUserId}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectApplyPage" resultType="com.nangfang.adminmodule.vo.KnowledgeApplyVO">
+        SELECT
+            k.id                AS knowledgeId,
+            k.question,
+            k.answer,
+            k.category_id       AS categoryId,
+            c.name              AS categoryName,
+            k.keywords,
+            k.priority,
+            k.status,
+            k.embed_status      AS embedStatus,
+            t.id                AS sourceTicketId,
+            t.title             AS sourceTicketTitle,
+            la.operator_id      AS applyUserId,
+            COALESCE(ua.nickname, ua.username) AS applyUserName,
+            la.operate_time     AS applyTime,
+            lr.operator_id      AS handleUserId,
+            COALESCE(hu.nickname, hu.username) AS handleUserName,
+            lr.operate_time     AS handleTime,
+            CASE WHEN lr.operate_type = 'APPLY_REJECT' THEN lr.operate_content END AS rejectReason,
+            CASE
+                WHEN lr.operate_type = 'APPLY_ACCEPT' THEN 1
+                WHEN lr.operate_type = 'APPLY_REJECT' THEN 2
+                ELSE 0
+            END                 AS applyState
+        <include refid="applySelectBody"/>
+        ORDER BY la.operate_time DESC, k.id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countApply" resultType="long">
+        SELECT count(*)
+        <include refid="applySelectBody"/>
+    </select>
+
+    <!-- 提交前查重：同一个标准问题已经挂在待审核队列里就不要再提一次
+         （重提复用旧行后同一行会有多条 APPLY 日志，用 DISTINCT 防止 join 重复计数） -->
+    <select id="countPendingByQuestion" resultType="long">
+        SELECT count(DISTINCT k.id)
+        FROM sys_knowledge_base k
+        JOIN sys_knowledge_log l ON l.knowledge_id = k.id AND l.operate_type = 'APPLY'
+        WHERE k.status = 2
+          AND k.question = #{question}
+    </select>
+
+    <!-- 【新增 2026-11-08 防臃肿方案A】找「同问题、最后一步是驳回」的停用行：
+         只有审批流驳回的旧行才复用，管理员在知识库里主动停用的在线知识（最后一条处理是 ACCEPT）不算 -->
+    <select id="selectRejectedByQuestion" resultType="long">
+        SELECT k.id
+        FROM sys_knowledge_base k
+        JOIN LATERAL (
+            SELECT l.operate_type
+            FROM sys_knowledge_log l
+            WHERE l.knowledge_id = k.id
+              AND l.operate_type IN ('APPLY_ACCEPT', 'APPLY_REJECT')
+            ORDER BY l.id DESC
+            LIMIT 1
+        ) lr ON TRUE
+        WHERE k.status = 0
+          AND k.question = #{question}
+          AND lr.operate_type = 'APPLY_REJECT'
+        ORDER BY k.id DESC
+        LIMIT 1
+    </select>
+
+</mapper>

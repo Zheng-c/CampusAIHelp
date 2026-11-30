@@ -1,0 +1,172 @@
+{
+  "kb": [
+    {"id":4,"question":"补考报名时间是什么时候？","answer":"补考报名一般开学第一周，在教务系统提交报名","categoryId":2,"category":"选课考试","keywords":"补考,报名,教务系统","priority":0,"embedStatus":1,"status":1,"hitCount":3,"similarCnt":5}
+,
+    {"id":5,"question":"奖学金申请需要什么条件？","answer":"奖学金申请首先要求在校成绩优良，无挂科记录，综合测评排名靠前；思想品德端正，没有违纪处分；部分专项奖学金还会参考社会实践、竞赛获奖情况，具体以学校学生处发布的通知为准。","categoryId":2,"category":"选课考试","keywords":"奖学金,申请,条件,综测,成绩","priority":0,"embedStatus":1,"status":1,"hitCount":0,"similarCnt":5}
+,
+    {"id":6,"question":"怎么办理休学手续？","answer":"学生因病或其他特殊原因无法继续学习的，可申请休学。需填写休学申请表，附相关证明（如医院诊断书），经辅导员、学院审批后报教务处备案。休学期一般为一年，期满需办理复学手续。","categoryId":1,"category":"学籍学业","keywords":"休学,办理,学籍,申请表","priority":0,"embedStatus":1,"status":1,"hitCount":0,"similarCnt":5}
+,
+    {"id":7,"question":"选修课学分不够怎么办？","answer":"如果毕业前选修课学分未修满，需在最后一个学期进行补选。请密切关注教务处的补选通知，及时在教务系统中选择仍有余量的课程，以免影响正常毕业。","categoryId":2,"category":"选课考试","keywords":"选修课,学分,补选,毕业","priority":1,"embedStatus":1,"status":1,"hitCount":1,"similarCnt":5}
+,
+    {"id":8,"question":"生源地助学贷款怎么申请？","answer":"生源地助学贷款通常在暑假期间办理。学生需登录国家开发银行生源地助学贷款系统进行预申请，然后携带相关材料与共同借款人前往户籍所在地教育局办理。","categoryId":3,"category":"奖助勤贷","keywords":"助学贷款,生源地,申请,国家开发银行","priority":1,"embedStatus":1,"status":1,"hitCount":0,"similarCnt":5}
+,
+    {"id":10,"question":"怎么看我的专业培养方案？","answer":"登录教务系统，在“信息查询”菜单下找到“培养方案查询”，选择对应的年级和专业即可查看具体的课程设置和学分要求。","categoryId":5,"category":"教务教学","keywords":"培养方案,教务系统,查询,学分","priority":0,"embedStatus":1,"status":1,"hitCount":1,"similarCnt":5}
+,
+    {"id":11,"question":"学费最晚什么时候交？","answer":"学费和住宿费通常在每学年开学初（一般是9月10日前）通过学校指定的缴费平台完成缴纳。逾期未缴费可能会影响学籍注册和选课。","categoryId":6,"category":"财务缴费","keywords":"学费,缴费,时间,学籍注册","priority":0,"embedStatus":1,"status":1,"hitCount":3,"similarCnt":5}
+,
+    {"id":12,"question":"校园网密码怎么修改？","answer":"校园网密码可以在自助服务平台上修改，或者携带身份证前往网络信息中心办理。修改后需重新登录认证客户端。","categoryId":7,"category":"网络信息化","keywords":"校园网,密码,修改,网络中心","priority":0,"embedStatus":1,"status":1,"hitCount":1,"similarCnt":5}
+,
+    {"id":13,"question":"三方协议丢了怎么补办？","answer":"三方协议遗失需先登报声明作废，或在学校就业信息网公示。然后填写补办申请表，经学院盖章后，前往学校就业指导中心补办新的三方协议。","categoryId":8,"category":"就业升学","keywords":"三方协议,丢失,补办,就业","priority":1,"embedStatus":1,"status":1,"hitCount":1,"similarCnt":5}
+,
+    {"id":14,"question":"学校食堂可以用现金吗？","answer":"学校食堂一般不支持现金支付，统一使用校园卡或绑定的移动支付（如微信、支付宝校园卡码）。请确保校园卡余额充足。","categoryId":9,"category":"校园综合","keywords":"食堂,现金,校园卡,支付","priority":0,"embedStatus":1,"status":1,"hitCount":1,"similarCnt":5}
+,
+    {"id":15,"question":"可以使用大功率电器吗？","answer":"严禁在宿舍使用大功率电器（如电磁炉、热得快、电热毯等），以免引发火灾。学校会不定期查寝，违规使用将没收电器并给予纪律处分。","categoryId":10,"category":"宿舍管理","keywords":"大功率电器,违规,查寝,安全","priority":1,"embedStatus":1,"status":1,"hitCount":0,"similarCnt":5}
+,
+    {"id":16,"question":"宿舍晚上几点断电断网？","answer":"学校宿舍通常在周日至周四晚上23:00断电断网，周五、周六及法定节假日晚上24:00断电。请合理安排作息时间，避免影响休息。","categoryId":4,"category":"宿舍后勤管理","keywords":"宿舍,断电,断网,作息时间","priority":1,"embedStatus":1,"status":1,"hitCount":22,"similarCnt":5}
+,
+    {"id":17,"question":"小马是不是小居","answer":"小马当然是小居，而且是最胖的小居","categoryId":9,"category":"校园综合","keywords":"小马，mca","priority":0,"embedStatus":1,"status":1,"hitCount":0,"similarCnt":0}
+  ],
+  "categories": [
+    {"id":1,"name":"学籍学业","status":0}
+,
+    {"id":2,"name":"选课考试","status":1}
+,
+    {"id":3,"name":"奖助勤贷","status":1}
+,
+    {"id":4,"name":"宿舍后勤管理","status":1}
+,
+    {"id":5,"name":"教务教学","status":1}
+,
+    {"id":6,"name":"财务缴费","status":1}
+,
+    {"id":7,"name":"网络信息化","status":1}
+,
+    {"id":8,"name":"就业升学","status":1}
+,
+    {"id":9,"name":"校园综合","status":1}
+,
+    {"id":10,"name":"宿舍管理","status":1}
+  ],
+  "similar": [
+    {"id":1,"kbId":4,"question":"补考什么时候报名","embedStatus":1,"status":1}
+,
+    {"id":2,"kbId":4,"question":"补考报名截止到什么时候","embedStatus":1,"status":1}
+,
+    {"id":3,"kbId":4,"question":"挂科了补考怎么报名","embedStatus":1,"status":1}
+,
+    {"id":4,"kbId":4,"question":"补考报名入口在哪里","embedStatus":1,"status":1}
+,
+    {"id":5,"kbId":4,"question":"这学期补考什么时间报","embedStatus":1,"status":1}
+,
+    {"id":6,"kbId":5,"question":"申请奖学金有什么要求","embedStatus":1,"status":1}
+,
+    {"id":7,"kbId":5,"question":"奖学金需要什么条件才能拿","embedStatus":1,"status":1}
+,
+    {"id":8,"kbId":5,"question":"奖学金评定标准是什么","embedStatus":1,"status":1}
+,
+    {"id":9,"kbId":5,"question":"拿奖学金要满足哪些条件","embedStatus":1,"status":1}
+,
+    {"id":10,"kbId":5,"question":"评奖学金看什么","embedStatus":1,"status":1}
+,
+    {"id":11,"kbId":6,"question":"休学怎么申请","embedStatus":1,"status":1}
+,
+    {"id":12,"kbId":6,"question":"休学需要办什么手续","embedStatus":1,"status":1}
+,
+    {"id":13,"kbId":6,"question":"想休学一年怎么办理","embedStatus":1,"status":1}
+,
+    {"id":14,"kbId":6,"question":"休学流程是什么","embedStatus":1,"status":1}
+,
+    {"id":15,"kbId":6,"question":"因病休学怎么办","embedStatus":1,"status":1}
+,
+    {"id":16,"kbId":7,"question":"选修课学分没修满怎么办","embedStatus":1,"status":1}
+,
+    {"id":17,"kbId":7,"question":"学分不够毕业怎么办","embedStatus":1,"status":1}
+,
+    {"id":18,"kbId":7,"question":"选修学分不够能毕业吗","embedStatus":1,"status":1}
+,
+    {"id":19,"kbId":7,"question":"选修课还差学分怎么补","embedStatus":1,"status":1}
+,
+    {"id":20,"kbId":7,"question":"学分不够怎么补选课程","embedStatus":1,"status":1}
+,
+    {"id":21,"kbId":8,"question":"助学贷款怎么申请","embedStatus":1,"status":1}
+,
+    {"id":22,"kbId":8,"question":"生源地贷款怎么办理","embedStatus":1,"status":1}
+,
+    {"id":23,"kbId":8,"question":"国家助学贷款在哪里办","embedStatus":1,"status":1}
+,
+    {"id":24,"kbId":8,"question":"生源地助学贷款流程是什么","embedStatus":1,"status":1}
+,
+    {"id":25,"kbId":8,"question":"暑假怎么申请助学贷款","embedStatus":1,"status":1}
+,
+    {"id":26,"kbId":10,"question":"培养方案在哪里看","embedStatus":1,"status":1}
+,
+    {"id":27,"kbId":10,"question":"怎么查我的培养方案","embedStatus":1,"status":1}
+,
+    {"id":28,"kbId":10,"question":"教务系统哪里看培养方案","embedStatus":1,"status":1}
+,
+    {"id":29,"kbId":10,"question":"专业培养方案怎么查看","embedStatus":1,"status":1}
+,
+    {"id":30,"kbId":10,"question":"课程设置和学分要求在哪查","embedStatus":1,"status":1}
+,
+    {"id":31,"kbId":11,"question":"学费什么时候交","embedStatus":1,"status":1}
+,
+    {"id":32,"kbId":11,"question":"学费缴费截止日期","embedStatus":1,"status":1}
+,
+    {"id":33,"kbId":11,"question":"最晚什么时候交学费","embedStatus":1,"status":1}
+,
+    {"id":34,"kbId":11,"question":"学费怎么交在哪里交","embedStatus":1,"status":1}
+,
+    {"id":35,"kbId":11,"question":"不按时交学费会怎样","embedStatus":1,"status":1}
+,
+    {"id":36,"kbId":12,"question":"校园网密码忘了怎么办","embedStatus":1,"status":1}
+,
+    {"id":37,"kbId":12,"question":"怎么改校园网密码","embedStatus":1,"status":1}
+,
+    {"id":38,"kbId":12,"question":"校园网密码在哪里修改","embedStatus":1,"status":1}
+,
+    {"id":39,"kbId":12,"question":"上网认证密码怎么改","embedStatus":1,"status":1}
+,
+    {"id":40,"kbId":12,"question":"校园网密码忘了去哪里重置","embedStatus":1,"status":1}
+,
+    {"id":41,"kbId":13,"question":"三方协议丢了怎么办","embedStatus":1,"status":1}
+,
+    {"id":42,"kbId":13,"question":"三方协议遗失怎么补","embedStatus":1,"status":1}
+,
+    {"id":43,"kbId":13,"question":"三方协议丢了能补办吗","embedStatus":1,"status":1}
+,
+    {"id":44,"kbId":13,"question":"就业三方协议怎么补办","embedStatus":1,"status":1}
+,
+    {"id":45,"kbId":13,"question":"三方协议丢了找谁补办","embedStatus":1,"status":1}
+,
+    {"id":46,"kbId":14,"question":"食堂能不能用现金","embedStatus":1,"status":1}
+,
+    {"id":47,"kbId":14,"question":"食堂可以微信支付吗","embedStatus":1,"status":1}
+,
+    {"id":48,"kbId":14,"question":"食堂怎么付款","embedStatus":1,"status":1}
+,
+    {"id":49,"kbId":14,"question":"食堂支持支付宝吗","embedStatus":1,"status":1}
+,
+    {"id":50,"kbId":14,"question":"食堂只能刷校园卡吗","embedStatus":1,"status":1}
+,
+    {"id":51,"kbId":15,"question":"宿舍能用大功率电器吗","embedStatus":1,"status":1}
+,
+    {"id":52,"kbId":15,"question":"宿舍能不能用电热毯","embedStatus":1,"status":1}
+,
+    {"id":53,"kbId":15,"question":"宿舍能用电磁炉吗","embedStatus":1,"status":1}
+,
+    {"id":54,"kbId":15,"question":"查寝发现大功率电器会怎样","embedStatus":1,"status":1}
+,
+    {"id":55,"kbId":15,"question":"宿舍用电功率限制多少","embedStatus":1,"status":1}
+,
+    {"id":56,"kbId":16,"question":"宿舍几点断电","embedStatus":1,"status":1}
+,
+    {"id":57,"kbId":16,"question":"宿舍晚上几点断网","embedStatus":1,"status":1}
+,
+    {"id":58,"kbId":16,"question":"宿舍几点熄灯","embedStatus":1,"status":1}
+,
+    {"id":59,"kbId":16,"question":"周末宿舍断电吗","embedStatus":1,"status":1}
+,
+    {"id":60,"kbId":16,"question":"宿舍断电时间是什么时候","embedStatus":1,"status":1}
+  ],
+  "counts": {"kb": 13, "categories": 10, "similar": 60, "kbDisabled": 0, "kbNotEmbedded": 0}
+}

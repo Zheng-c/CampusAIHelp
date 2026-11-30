@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.nangfang.commonmodule.mapper.SimilarQuestionMapper">
+
+
+    <select id="vectorSearchSimilar" resultType="com.nangfang.commonmodule.dto.RagItemDTO">
+        SELECT
+            b.id as kbBaseId,
+            q.question as sourceQuestion,
+            b.answer,
+            b.keywords,
+            b.priority,
+            (1 - (q.embedding <![CDATA[ <=> ]]> #{embedding}::vector)) as vectorScore
+        FROM sys_knowledge_question q
+                 INNER JOIN sys_knowledge_base b ON q.kb_id = b.id
+        WHERE q.status = 1 AND q.embed_status = 1
+          AND b.status = 1 AND b.embed_status = 1
+        ORDER BY q.embedding <![CDATA[ <=> ]]> #{embedding}::vector
+        LIMIT 10
+    </select>
+</mapper>

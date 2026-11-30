@@ -1,0 +1,3 @@
+jwt:
+  secret: abcdefghijklmnopqabcdefghijklmnopq # 必须>=32位
+  expire: 7200000 # 2小时，单位毫秒

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+
+<mapper namespace="com.nangfang.commonmodule.mapper.AdminKnowledgeMapper" >
+    <update id="incHitCount" parameterType="java.lang.Long">
+        UPDATE sys_knowledge_base SET hit_count = hit_count +1 WHERE id = #{id}
+    </update>
+
+    <select id="selectKnowledgeList" resultType="com.nangfang.commonmodule.vo.KnowledgeVO">
+        select
+        id, question, answer, category_id, category, keywords, priority, embed_status, hit_count, status, create_by, create_time, update_time
+        from sys_knowledge_base
+        <where>
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+            <if test="keyword != null">
+                AND question LIKE CONCAT('%',#{keyword},'%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="embedStatus != null">
+                AND embedStatus = #{embedStatus}
+            </if>
+        </where>
+    </select>
+    <select id="vectorSearchBase" resultType="com.nangfang.commonmodule.dto.RagItemDTO">
+        SELECT
+            id as kbBaseId,
+            question as sourceQuestion,
+            answer,
+            keywords,
+            priority,
+            (1 - (embedding <![CDATA[ <=> ]]> CAST(#{embedding} AS vector))) as vectorScore
+        FROM sys_knowledge_base
+        WHERE status = 1 AND embed_status = 1
+        ORDER BY embedding <![CDATA[ <=> ]]> CAST(#{embedding} AS vector)
+        LIMIT 10
+    </select>
+
+</mapper>
